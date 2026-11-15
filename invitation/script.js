@@ -117,77 +117,19 @@
     }
   });
 
-  /* ---------- Carrusel de fotos ---------- */
+  /* ---------- Fotos del hero: rotan con fundido ---------- */
   (function () {
-    var track = document.getElementById('carouselTrack');
-    if (!track) return;
+    var slides = document.querySelectorAll('#heroMedia .hero__slide');
+    if (slides.length < 2) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    var controls = document.getElementById('carouselControls');
-    var dotsBox = document.getElementById('carouselDots');
-    var arrows = controls.querySelectorAll('.carousel__arrow');
-    var slides = Array.prototype.slice.call(track.children);
-    var suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    /* Un punto por slide */
-    var dots = slides.map(function (slide, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'carousel__dot';
-      b.setAttribute('aria-label', 'Ir a la foto ' + (i + 1) + ' de ' + slides.length);
-      b.addEventListener('click', function () { irA(i); });
-      dotsBox.appendChild(b);
-      return b;
-    });
-
-    function paso() {
-      if (slides.length < 2) return track.clientWidth;
-      return slides[1].offsetLeft - slides[0].offsetLeft;   // ancho de slide + gap
-    }
-
-    function indiceActual() {
-      var i = Math.round(track.scrollLeft / paso());
-      return Math.max(0, Math.min(i, slides.length - 1));
-    }
-
-    function irA(i) {
-      track.scrollTo({ left: i * paso(), behavior: suave ? 'smooth' : 'auto' });
-    }
-
-    arrows.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        irA(indiceActual() + Number(btn.dataset.dir));
-      });
-    });
-
-    function refrescar() {
-      /* Si entran todas juntas en pantalla, no hace falta ningún control */
-      var desborda = track.scrollWidth - track.clientWidth > 1;
-      controls.hidden = !desborda;
-      if (!desborda) return;
-
-      var i = indiceActual();
-      var fin = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
-
-      dots.forEach(function (d, n) {
-        var activo = fin ? n === slides.length - 1 : n === i;
-        d.classList.toggle('is-active', activo);
-        d.setAttribute('aria-current', activo ? 'true' : 'false');
-      });
-
-      arrows[0].disabled = track.scrollLeft <= 1;
-      arrows[1].disabled = fin;
-    }
-
-    var pendiente = false;
-    track.addEventListener('scroll', function () {
-      if (pendiente) return;
-      pendiente = true;
-      requestAnimationFrame(function () { pendiente = false; refrescar(); });
-    }, { passive: true });
-
-    window.addEventListener('resize', refrescar);
-    if (window.ResizeObserver) new ResizeObserver(refrescar).observe(track);
-    refrescar();
+    var actual = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      slides[actual].classList.remove('is-active');
+      actual = (actual + 1) % slides.length;
+      slides[actual].classList.add('is-active');
+    }, 5500);
   })();
 
   /* ---------- Aparecer al scrollear ---------- */
