@@ -259,7 +259,36 @@ a{ color:inherit; }
   font-size:1.25rem;
   opacity:.92;
 }
+
+.hero__rsvp-note {
+  margin: 0.8rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.4;
+  opacity: 0.92;
+}
+.hero__rsvp-note strong {
+  color: #d6b58a;
+  font-weight: 400;
+}
 .hero__btn{ margin-top:2.2rem; }
+.hero__plazo{
+  margin:1rem auto 1.4rem;
+  max-width:28ch;
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight:300;
+  font-size:.98rem;
+  line-height:1.45;
+  opacity:.86;
+}
+.hero__plazo strong{
+  font-style:normal;
+  font-weight:400;
+  color:#e7c9b8;
+}
 
 .hero__scroll{
   position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
@@ -444,7 +473,21 @@ a{ color:inherit; }
   margin:0 0 .8rem;
   font-size:.72rem; letter-spacing:.36em; text-transform:uppercase; opacity:.85;
 }
-.band__text{ margin:0 0 2rem; opacity:.95; }
+.band__text{ margin:0 0 1rem; opacity:.95; }
+.band__plazo{
+  margin:0 0 2rem;
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight:300;
+  font-size:1.08rem;
+  line-height:1.5;
+  opacity:.92;
+}
+.band__plazo strong{
+  font-style:normal;
+  font-weight:400;
+  letter-spacing:.02em;
+}
 .band__pendiente{
   margin:1.1rem 0 0;
   font-size:.85rem;
